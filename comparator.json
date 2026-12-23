@@ -1,0 +1,14 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "HearSurface.isGδ_setOf_isDetermined",
+    "HearSurface.dense_setOf_isDetermined",
+    "HearSurface.isGδ_dense_determinedClasses"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
