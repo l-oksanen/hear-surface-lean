@@ -8,7 +8,7 @@ metrics form a dense `G_\delta` set.
 
 Authors: Lauri Oksanen, Mikko Salo, Lauri Ylinen.
 
-## Contents
+## Comparator challenge
 
 - `Challenge` states the result with its definitions. 
 - `Solution.lean` gives the proof.

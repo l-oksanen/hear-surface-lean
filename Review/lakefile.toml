@@ -1,0 +1,27 @@
+name = "review"
+defaultTargets = [
+    "Doc",
+]
+packagesDir = "../.lake/packages"
+require = [
+    { name = "verso", git = "https://github.com/leanprover/verso", rev = "v4.38.0-rc2" },
+    { name = "project", path = ".." },
+]
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Doc"
+roots = [
+    "Doc",
+    "Sections",
+]
+globs = [
+    "Doc",
+    "Sections.+",
+]
+needs = [
+    "verso/verso-literate",
+]
