@@ -2,7 +2,7 @@ import VersoManual
 import Challenge
 
 open Verso.Genre Manual
-open Verso.Code.External
+open Verso.Code.External Verso.Genre.Manual.InlineLean
 
 -- The project whose modules the code blocks show.
 set_option verso.exampleProject "."
