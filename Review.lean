@@ -1,6 +1,8 @@
-import VersoManual
-import Review.Sections.MainTheorem
-import Review.Sections.Quotient
+module
+
+public import VersoManual
+public import Review.Sections.MainTheorem
+public import Review.Sections.Quotient
 
 open Verso.Genre Manual
 

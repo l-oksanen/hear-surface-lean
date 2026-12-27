@@ -1,5 +1,7 @@
-import VersoManual
-import Challenge
+module
+
+public import VersoManual
+public import Challenge
 
 open Verso.Genre Manual
 
