@@ -3,10 +3,6 @@ defaultTargets = [
     "Challenge",
     "Solution",
 ]
-lean_lib = [
-    { name = "Challenge", leanOptions = { doc = { verso = true }, warn = { sorry = false } } },
-    { name = "Solution" },
-]
 
 [[require]]
 name = "mathlib"
@@ -17,3 +13,31 @@ rev = "3b556f815b813d7d43e156c4ffc2c07abb413ce0"
 name = "TauCeti"
 git = "https://github.com/TauCetiProject/TauCeti.git"
 rev = "234714a1a489a8e5fb9e014c0882eb7973da31ee"
+
+[[require]]
+name = "verso"
+git = "https://github.com/leanprover/verso"
+rev = "v4.38.0-rc2"
+
+[[lean_lib]]
+name = "Challenge"
+
+[lean_lib.leanOptions.doc]
+verso = true
+
+[lean_lib.leanOptions.warn]
+sorry = false
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Review"
+needs = [
+    "verso/verso-literate",
+    "Challenge:literate",
+]
+
+[lean_lib.leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false

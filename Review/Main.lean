@@ -1,19 +1,24 @@
 import VersoManual
-import Doc
+import Review
 
 open Verso.Genre Manual
+open Verso.Output Html
 
-/-- One HTML page per section and per subsection, no TeX. -/
+/-- One HTML page per section and per subsection, no TeX, into `Review/_out`; with the stylesheet in
+`style`. -/
 def config : RenderConfig where
+  destination := "Review/_out"
+  extraFilesHtml := [("Review/style", "style")]
+  extraHead := #[html%{<link rel="stylesheet" href="style/review.css"/>}]
   emitTeX := false
   emitHtmlSingle := .no
   emitHtmlMulti := .immediately
   htmlDepth := 2
 
 def main (args : List String) : IO UInt32 :=
-  manualMain (%doc Doc) (options := args) (config := config)
+  manualMain (%doc Review) (options := args) (config := config)
 
--- Renders the review document, as `lake lean Main.lean` does, with no executable to link.
+-- Renders the review document, as `lake lean Review/Main.lean` does, with no executable to link.
 #eval do
   let code ← main []
   if code != 0 then

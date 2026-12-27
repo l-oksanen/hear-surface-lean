@@ -1,0 +1,10 @@
+
+blockquote {
+  border-left: 0.25em solid #888;
+  background: rgba(128, 128, 128, 0.08);
+  padding: 0.1em 1em;
+  margin: 1em 0;
+}
+blockquote > p:first-child > strong:first-child {
+  display: block;
+}

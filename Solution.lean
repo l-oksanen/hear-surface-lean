@@ -1,4 +1,4 @@
 module
 
-public import Solution.HearSurface.Main
-public import Solution.HearSurface.Quotient
+public import Solution.Main
+public import Solution.Quotient

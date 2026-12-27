@@ -1,5 +1,5 @@
 module
 
-public import Challenge.HearSurface.Main
-public import Challenge.HearSurface.Quotient
-public import Challenge.HearSurface.Surface
+public import Challenge.Main
+public import Challenge.Quotient
+public import Challenge.Surface

@@ -2,12 +2,17 @@ import VersoManual
 import Challenge
 
 open Verso.Genre Manual
-open Verso.Code.External Verso.Genre.Manual.InlineLean
+
+open Verso.Code.External
+open Verso.Genre.Manual.InlineLean
+open HearSurface
+open TauCeti
+open Module
+open Manifold
+open Bundle
 
 -- The project whose modules the code blocks show.
 set_option verso.exampleProject "."
-
-open HearSurface Bundle Manifold Module TauCeti ContDiff TauCeti.MetricCInfty
 
 #doc (Manual) "Main theorem" =>
 
@@ -20,7 +25,7 @@ A closed connected surface is a compact connected Hausdorff
 smooth manifold without boundary, modelled on
 $`\mathbb{R}^2`.
 
-```anchor IsClosedSurface (module := Challenge.HearSurface.Surface)
+```anchor IsClosedSurface (module := Challenge.Surface)
 class IsClosedSurface (X : Type) [TopologicalSpace X]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) X] : Prop
     extends IsManifold (𝓡 2) ∞ X, T2Space X,
@@ -29,7 +34,7 @@ class IsClosedSurface (X : Type) [TopologicalSpace X]
 
 The types $`X` and $`Y` are closed connected surfaces.
 
-```anchor variable (module := Challenge.HearSurface.Surface)
+```anchor variable (module := Challenge.Surface)
 variable {X : Type} [TopologicalSpace X]
   [ChartedSpace (EuclideanSpace ℝ (Fin 2)) X]
   [IsClosedSurface X]
@@ -44,7 +49,7 @@ bundle of $`X`. The surface together with a metric $`g` is
 {name}`TauCeti.WithMetric`, a copy of the surface whose
 metric instance is $`g`.
 
-```anchor Metric (module := Challenge.HearSurface.Surface)
+```anchor Metric (module := Challenge.Surface)
 variable (X) in
 abbrev Metric :=
   ContMDiffRiemannianMetric (𝓡 2) ∞
@@ -61,7 +66,7 @@ smooth functions $`u` with $`\Delta u = -\lambda u`. This
 space is finite-dimensional, and its dimension is
 {name}`Module.finrank`.
 
-```anchor eigenMultiplicity (module := Challenge.HearSurface.Surface)
+```anchor eigenMultiplicity (module := Challenge.Surface)
 def eigenMultiplicity (g : Metric X) (lam : ℝ) : ℕ :=
   Module.finrank ℝ
     (End.eigenspace
@@ -72,7 +77,7 @@ Two metrics $`g` on $`X` and $`b` on $`Y` are isospectral if
 every real number has the same multiplicity for $`g` and for
 $`b`.
 
-```anchor Isospectral (module := Challenge.HearSurface.Surface)
+```anchor Isospectral (module := Challenge.Surface)
 def Isospectral (g : Metric X) (b : Metric Y) : Prop :=
   ∀ lam : ℝ,
     eigenMultiplicity g lam = eigenMultiplicity b lam
@@ -84,7 +89,7 @@ distances. The Riemannian distance
 {name}`Manifold.riemannianEDist` is the infimum of the
 lengths of the $`C^1` paths between two points.
 
-```anchor Isometric (module := Challenge.HearSurface.Surface)
+```anchor Isometric (module := Challenge.Surface)
 def Isometric (g : Metric X) (b : Metric Y) : Prop :=
   ∃ e : WithMetric g ≃ WithMetric b, ∀ x y,
     riemannianEDist (𝓡 2) (e x) (e y) =
@@ -95,7 +100,7 @@ A metric $`g` on $`X` is spectrally determined if every
 metric on a closed connected surface that is isospectral to
 $`g` is isometric to $`g`.
 
-```anchor IsDetermined (module := Challenge.HearSurface.Surface)
+```anchor IsDetermined (module := Challenge.Surface)
 def IsDetermined (g : Metric X) : Prop :=
   ∀ (Z : Type) [TopologicalSpace Z]
     [ChartedSpace (EuclideanSpace ℝ (Fin 2)) Z]
@@ -105,7 +110,7 @@ def IsDetermined (g : Metric X) : Prop :=
 
 The type $`X` is a closed connected surface.
 
-```anchor variable (module := Challenge.HearSurface.Main)
+```anchor variable (module := Challenge.Main)
 variable {X : Type} [TopologicalSpace X]
   [ChartedSpace (EuclideanSpace ℝ (Fin 2)) X]
   [IsClosedSurface X]
@@ -118,7 +123,7 @@ this topology, metrics converge if their coefficients in the
 charts converge with all their derivatives, uniformly on
 compact subsets of the charts.
 
-```anchor example (module := Challenge.HearSurface.Main)
+```anchor declaration (module := Challenge.Main)
 example : (inferInstance : TopologicalSpace (Metric X)) =
     ContMDiffRiemannianMetric.chartCInftyTopology := by
   with_reducible rfl
@@ -126,14 +131,14 @@ example : (inferInstance : TopologicalSpace (Metric X)) =
 
 The spectrally determined metrics form a $`G_\delta` set.
 
-```anchor isG__setOf_isDetermined (module := Challenge.HearSurface.Main)
+```anchor isG__setOf_isDetermined (module := Challenge.Main)
 theorem isGδ_setOf_isDetermined :
     IsGδ {g : Metric X | IsDetermined g}
 ```
 
 The spectrally determined metrics are dense.
 
-```anchor dense_setOf_isDetermined (module := Challenge.HearSurface.Main)
+```anchor dense_setOf_isDetermined (module := Challenge.Main)
 theorem dense_setOf_isDetermined :
     Dense {g : Metric X | IsDetermined g}
 ```
