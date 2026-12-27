@@ -1,0 +1,134 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "One can hear the shape of a generic closed surface"
+  description: >-
+    A formal proof of generic spectral determination for closed surfaces. Let X
+    be a closed connected surface, and give the space Met(X) of smooth
+    Riemannian metrics on X the C^∞ topology. A metric g on X is spectrally
+    determined if every metric on a closed connected surface whose Laplace
+    spectrum, with multiplicities, equals that of g is isometric to g. The
+    spectrally determined metrics form a dense G_δ set in Met(X), and their
+    classes form a dense G_δ set in Met(X)/Diff(X). The proof develops, on top
+    of Mathlib and Tau Ceti, the heat trace expansion and the heat invariants,
+    semiclassical kernel and trace expansions for conformal perturbations,
+    wave measurements, perimeters of short geodesic triangles, and a countable
+    cover of the metrics up to diffeomorphism and conformal change, combined in
+    a Baire category argument.
+  authors:
+    - "Lauri Oksanen"
+    - "Mikko Salo"
+    - "Lauri Ylinen"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Lauri Oksanen"
+
+classification:
+  arxiv: ["math.DG", "math.SP"]
+  msc2020: ["58J50", "35R30", "53C20"]
+
+sources:
+  - title: "One can hear the shape of a generic closed surface"
+    authors:
+      - "Lauri Oksanen"
+      - "Mikko Salo"
+      - "Lauri Ylinen"
+    id: "hexagon:2612.06799v1"
+    type: "preprint"
+    relationship: "formalizes"
+    author_endorsement: "participated"
+    note: >-
+      The main theorems formalize items (1) and (5) of Theorem 1.1 of the
+      paper, in the form described under fidelity.
+  - title: "Invariance theory, the heat equation, and the Atiyah–Singer index theorem"
+    authors: ["P. B. Gilkey"]
+    location: "Mathematics Lecture Series 11, Publish or Perish, 1984"
+    type: "book"
+    relationship: "background"
+    note: >-
+      The heat trace expansion and the formula for the heat invariants; the
+      formalization proves what it needs on surfaces.
+  - title: "Compactness of isospectral compact manifolds with bounded curvatures"
+    authors: ["G. Zhou"]
+    id: "doi:10.2140/pjm.1997.181.187"
+    type: "article"
+    relationship: "background"
+    note: >-
+      The leading terms of the heat invariants, in the form that the paper
+      uses; proved in the formalization.
+
+status:
+  scope: >-
+    The challenge theorems HearSurface.isGδ_setOf_isDetermined,
+    HearSurface.dense_setOf_isDetermined and
+    HearSurface.isGδ_dense_determinedClasses are proved in full, without
+    sorry and with only the axioms propext, Quot.sound and Classical.choice.
+    The results that the paper cites from the literature are proved in the
+    formalization or taken from Tau Ceti.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Quot.sound", "Classical.choice"]
+
+automation:
+  methods:
+    - method: "agent"
+      models: ["Claude Opus 5.5", "Claude Opus 5.6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Claude Code sessions building with Lake against Mathlib and Tau Ceti;
+        the human set the statement and the direction and reviewed each step.
+      cost:
+        wall_time: >-
+          About three days (21–23 December 2026), from the statement of the
+          challenge to the proof of the last theorem
+        spend_usd: "not tracked"
+      prompting_notes: >-
+        The paper was turned into a blueprint and the Comparator challenge
+        with Claude, then agents formalized the proof, first as a skeleton of
+        the numbered results of the paper and then proving those results.
+  spend_usd: "not tracked"
+  notes: >-
+    The challenge was written by Claude in a sequence of interactions with
+    the authors. The challenge was reviewed by the authors. The proof was
+    written by Claude Code agents.
+
+fidelity:
+  divergences: >-
+    The main theorems formalize items (1) and (5) of Theorem 1.1 of the paper:
+    density in the full space of metrics, and density in the quotient by the
+    diffeomorphisms. In the definition of a spectrally determined metric, the
+    isospectral partner ranges over closed connected surfaces only, instead of
+    over all closed connected Riemannian manifolds. Isospectrality is stated
+    as equal multiplicities of every real number as an eigenvalue of the
+    Laplace–Beltrami operator on smooth functions, and isometry as a bijection
+    that preserves the Riemannian distances.
+
+review:
+  status: "author-verified"
+  reviewers:
+    - "Lauri Oksanen"
+  notes: >-
+    The authors of the paper verified the Comparator challenge (Challenge/).
+    The proof was not reviewed; its correctness rests on the Comparator check.
+
+alignment:
+  namespace: "HearSurface"
+  statements:
+    - source: "Theorem 1.1 (1) of the paper, the G_δ part"
+      lean: "HearSurface.isGδ_setOf_isDetermined"
+      module: "Challenge.Main"
+      status: "proved"
+      note: "Proved in Solution/Main.lean."
+    - source: "Theorem 1.1 (1) of the paper, the density part"
+      lean: "HearSurface.dense_setOf_isDetermined"
+      module: "Challenge.Main"
+      status: "proved"
+      note: "Proved in Solution/Main.lean."
+    - source: "Theorem 1.1 (5) of the paper"
+      lean: "HearSurface.isGδ_dense_determinedClasses"
+      module: "Challenge.Quotient"
+      status: "proved"
+      note: "Proved in Solution/Quotient.lean."
+
+acknowledgements: "Mathlib, Tau Ceti"
