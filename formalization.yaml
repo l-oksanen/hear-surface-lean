@@ -34,7 +34,7 @@ sources:
       - "Lauri Oksanen"
       - "Mikko Salo"
       - "Lauri Ylinen"
-    id: "hexagon:2612.06799v1"
+    id: "https://hexagonmath.org/2612.06799v1"
     type: "preprint"
     relationship: "formalizes"
     author_endorsement: "participated"
@@ -110,25 +110,27 @@ review:
     - "Lauri Oksanen"
   notes: >-
     The authors of the paper verified the Comparator challenge (Challenge/).
-    The proof was not reviewed; its correctness rests on the Comparator check.
+    Palomar.lean holds the modules of Challenge/ in one file, and
+    palomar.json tells Comparator to compare Solution with it. The proof was
+    not reviewed; its correctness rests on the Comparator check.
 
 alignment:
   namespace: "HearSurface"
   statements:
     - source: "Theorem 1.1 (1) of the paper, the G_δ part"
       lean: "HearSurface.isGδ_setOf_isDetermined"
-      module: "Challenge.Main"
+      module: "Palomar"
       status: "proved"
-      note: "Proved in Solution/Main.lean."
+      note: "Stated in Challenge/Main.lean and proved in Solution/Main.lean."
     - source: "Theorem 1.1 (1) of the paper, the density part"
       lean: "HearSurface.dense_setOf_isDetermined"
-      module: "Challenge.Main"
+      module: "Palomar"
       status: "proved"
-      note: "Proved in Solution/Main.lean."
+      note: "Stated in Challenge/Main.lean and proved in Solution/Main.lean."
     - source: "Theorem 1.1 (5) of the paper"
       lean: "HearSurface.isGδ_dense_determinedClasses"
-      module: "Challenge.Quotient"
+      module: "Palomar"
       status: "proved"
-      note: "Proved in Solution/Quotient.lean."
+      note: "Stated in Challenge/Quotient.lean and proved in Solution/Quotient.lean."
 
 acknowledgements: "Mathlib, Tau Ceti"
