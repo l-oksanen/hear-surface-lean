@@ -41,3 +41,6 @@ needs = [
 [lean_lib.leanOptions]
 autoImplicit = false
 relaxedAutoImplicit = false
+
+[[lean_lib]]
+name = "Palomar"
